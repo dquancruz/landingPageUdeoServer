@@ -1,0 +1,17 @@
+# Fuera de la imagen: solo se copian index.html, assets/ y nginx/default.conf
+.git
+.gitignore
+.dockerignore
+.env
+.env.example
+web.config
+README.md
+PLAN.md
+Dockerfile
+docker-compose.yml
+# Capturas de pantalla en la raíz (los logos de assets/img NO se tocan)
+/*.png
+/*.jpg
+/screenshots
+**/Thumbs.db
+**/.DS_Store

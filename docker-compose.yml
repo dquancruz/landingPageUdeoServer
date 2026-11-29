@@ -1,0 +1,21 @@
+services:
+  landing:
+    build: .
+    image: udeo-landing:latest
+    container_name: udeo-landing
+    ports:
+      # Puerto del host configurable: LANDING_PORT=8080 docker compose up -d
+      # (o definirlo en un archivo .env; ver .env.example). Por defecto 80.
+      - "${LANDING_PORT:-80}:80"
+    restart: unless-stopped
+    # Opcional (versión 2): descomentar y crear antes el archivo status.json
+    # junto a este compose. Si el archivo no existe, Docker crea una carpeta.
+    # volumes:
+    #   - ./status.json:/usr/share/nginx/html/status.json:ro
+    healthcheck:
+      # 127.0.0.1 y no "localhost": en alpine localhost puede resolver a ::1
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servidor UdeO — Infraestructura de Servidores | Universidad de Occidente</title>
+  <meta name="description" content="Infraestructura de servidores de la Universidad de Occidente (UdeO Montesquieu): servidor físico Windows Server 2019 con Active Directory, DNS e IIS, y clientes del dominio.">
+  <meta name="theme-color" content="#1e1729">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<!-- Sprite de íconos (inline: cero requests externos) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></g></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></g></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><g fill="currentColor"><path d="M3 4.5l7.5-1v8H3zM11.5 3.35L21 2v9.5h-9.5zM3 12.5h7.5v8L3 19.5zM11.5 12.5H21V22l-9.5-1.35z"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></g></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.7V21z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></g></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3c.3 2.3 1.7 3.8 3.9 3.9v3.1c-1.4.1-2.7-.3-3.9-1.1v5.6c0 3.5-2.6 5.5-5.5 5.5-3 0-5.4-2.3-5.4-5.2 0-3.2 2.8-5.5 6.1-5v3.2c-1.6-.4-3 .6-3 2 0 1.2.9 2.1 2.1 2.1 1.3 0 2.2-.9 2.2-2.4V3z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<!-- ========== HEADER ========== -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#inicio" aria-label="Servidor UdeO — Inicio">
+      <img src="assets/img/logo-white.png" alt="Universidad de Occidente, UdeO Montesquieu" width="118" height="46">
+      <span class="brand-name">Servidor UdeO<small>Proyecto académico</small></span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#infraestructura">Infraestructura</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="inicio" aria-labelledby="hero-titulo">
+  <!-- Patrón de red/nodos -->
+  <svg class="hero-net" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <g stroke="#dca433" stroke-opacity=".35" stroke-width="1.2" fill="none">
+      <path d="M80 120L260 60L420 170L610 90L800 200L1010 110L1150 230"/>
+      <path d="M140 420L320 330L420 170M320 330L560 400L800 200M560 400L760 520L980 430L1150 230M980 430L1060 560"/>
+      <path d="M260 60L320 330M610 90L560 400M1010 110L980 430"/>
+    </g>
+    <g fill="#dca433" fill-opacity=".7">
+      <circle cx="80" cy="120" r="5"/><circle cx="260" cy="60" r="6"/><circle cx="420" cy="170" r="7"/>
+      <circle cx="610" cy="90" r="5"/><circle cx="800" cy="200" r="8"/><circle cx="1010" cy="110" r="5"/>
+      <circle cx="1150" cy="230" r="6"/><circle cx="140" cy="420" r="5"/><circle cx="320" cy="330" r="7"/>
+      <circle cx="560" cy="400" r="8"/><circle cx="760" cy="520" r="5"/><circle cx="980" cy="430" r="7"/>
+      <circle cx="1060" cy="560" r="5"/>
+    </g>
+  </svg>
+
+  <div class="container hero-inner">
+    <div>
+      <p class="hero-eyebrow">Universidad de Occidente · UdeO Montesquieu</p>
+      <h1 id="hero-titulo">Infraestructura de Servidores UdeO</h1>
+      <p class="hero-lema">Eleva tu nivel profesional. Servidor físico Windows Server 2019 con Active Directory, DNS e IIS.</p>
+
+      <!-- DISTINTIVO DEL CURSO (componente reutilizable .badge-curso) -->
+      <div class="badge-curso" role="group" aria-label="Distintivo del curso: 4to Año Ingeniería 2026">
+        <div class="badge-curso__head">
+          <svg class="badge-curso__icon" aria-hidden="true" focusable="false"><use href="#i-server"/></svg>
+          <div class="badge-curso__title"><small>Distintivo del curso</small>4to Año · Ingeniería 2026</div>
+        </div>
+        <div class="badge-curso__chips">
+          <span class="chip">Análisis de Redes 2</span>
+          <span class="chip">Sistemas Operativos y Servidores 2</span>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#infraestructura">Ver infraestructura</a>
+        <a class="btn btn-ghost" href="#servicios">Servicios</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== INFRAESTRUCTURA ========== -->
+<section class="section" id="infraestructura" aria-labelledby="infra-titulo">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="infra-titulo">Infraestructura</h2>
+      <p>Un servidor físico —nada virtualizado— que sostiene el dominio, el DNS y el sistema del proyecto.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <article class="card card--win">
+        <svg class="card-icon" aria-hidden="true" focusable="false"><use href="#i-windows"/></svg>
+        <h3>UDEOServer</h3>
+        <p class="card-sub">Windows Server 2019 · aloja el sistema del proyecto y esta página</p>
+        <ul class="tags"><li>Active Directory</li><li>DNS</li><li>Controlador de dominio</li><li>IIS</li></ul>
+      </article>
+
+      <article class="card card--clients">
+        <svg class="card-icon" aria-hidden="true" focusable="false"><use href="#i-users"/></svg>
+        <h3>Clientes del dominio</h3>
+        <p class="card-sub">Equipos unidos al dominio</p>
+        <ul class="tags"><li>Ubuntu</li><li>Windows</li><li>Debian</li></ul>
+      </article>
+    </div>
+
+    <!-- Diagrama de topología -->
+    <figure class="topology" style="margin-inline:0">
+      <h3>Topología de red</h3>
+      <div class="topology-scroll" tabindex="0" role="region" aria-label="Diagrama de topología (desplazable)">
+      <svg viewBox="0 0 800 330" role="img" aria-labelledby="topo-t topo-d">
+        <title id="topo-t">Diagrama de topología</title>
+        <desc id="topo-d">Un switch central distribuye el tráfico entre el router, el servidor UDEOServer y tres clientes locales: Ubuntu, Windows y Debian.</desc>
+
+        <!-- enlaces (todos pasan por el switch) -->
+        <path class="topo-line" d="M400 75V120"/>
+        <path class="topo-line" d="M280 147.5H330"/>
+        <path class="topo-line" d="M400 175V215M400 215H140V245M400 215H400V245M400 215H660V245"/>
+
+        <!-- router -->
+        <rect class="topo-box" x="330" y="20" width="140" height="55" rx="10"/>
+        <text class="topo-text" x="400" y="45">Router</text>
+        <text class="topo-sub" x="400" y="63">Puerta de enlace</text>
+
+        <!-- switch -->
+        <rect class="topo-box topo-box--switch" x="330" y="120" width="140" height="55" rx="10"/>
+        <text class="topo-text topo-text--light" x="400" y="145">Switch</text>
+        <text class="topo-sub topo-sub--light" x="400" y="163">Red del laboratorio</text>
+
+        <!-- servidor -->
+        <rect class="topo-box topo-box--server" x="20" y="117.5" width="260" height="60" rx="10"/>
+        <text class="topo-text topo-text--light" x="150" y="144.5">UDEOServer</text>
+        <text class="topo-sub topo-sub--light" x="150" y="162.5">Windows Server 2019 · AD · DNS · IIS</text>
+
+        <!-- clientes -->
+        <rect class="topo-box" x="60" y="245" width="160" height="55" rx="10"/>
+        <text class="topo-text" x="140" y="270">Cliente Ubuntu</text>
+        <text class="topo-sub" x="140" y="287">Unido al dominio</text>
+
+        <rect class="topo-box" x="320" y="245" width="160" height="55" rx="10"/>
+        <text class="topo-text" x="400" y="270">Cliente Windows</text>
+        <text class="topo-sub" x="400" y="287">Unido al dominio</text>
+
+        <rect class="topo-box" x="580" y="245" width="160" height="55" rx="10"/>
+        <text class="topo-text" x="660" y="270">Cliente Debian</text>
+        <text class="topo-sub" x="660" y="287">Unido al dominio</text>
+      </svg>
+      </div>
+      <p class="topology-hint">Desliza el diagrama horizontalmente →</p>
+    </figure>
+  </div>
+</section>
+
+<!-- ========== SERVICIOS ========== -->
+<section class="section section-alt" id="servicios" aria-labelledby="serv-titulo">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="serv-titulo">Servicios</h2>
+      <p>Lo que corre en la infraestructura y su estado actual.</p>
+    </div>
+
+    <!-- Se rellena desde main.js (SITE_DATA.services). El contenido de abajo es el respaldo sin JavaScript. -->
+    <ul class="service-list" id="service-list">
+      <li class="service"><div class="service-body"><div class="service-name">Active Directory</div><div class="service-desc">Dominio y autenticación centralizada</div></div><span class="status">Activo</span></li>
+      <li class="service"><div class="service-body"><div class="service-name">DNS</div><div class="service-desc">Resolución de nombres del dominio</div></div><span class="status">Activo</span></li>
+      <li class="service"><div class="service-body"><div class="service-name">Servidor web (IIS)</div><div class="service-desc">Publica esta página en UDEOServer</div></div><span class="status">Activo</span></li>
+      <li class="service"><div class="service-body"><div class="service-name">Sistema web del proyecto</div><div class="service-desc">Aplicación desarrollada por el equipo</div></div><span class="status">Activo</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== DATOS DEL SERVIDOR ========== -->
+<section class="section" id="datos" aria-labelledby="datos-titulo">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="datos-titulo">Datos del servidor</h2>
+      <p>Información del servidor que aloja esta página.</p>
+    </div>
+
+    <!-- Se rellena desde main.js (SITE_DATA.server). -->
+    <dl class="info-grid" id="server-info">
+      <div class="info-item"><dt>Hostname</dt><dd>UDEOServer</dd></div>
+      <div class="info-item"><dt>Dirección IP</dt><dd>192.168.0.10</dd></div>
+      <div class="info-item"><dt>Sistema operativo</dt><dd>Windows Server 2019</dd></div>
+      <div class="info-item"><dt>Uptime</dt><dd>—</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ========== EQUIPO ========== -->
+<section class="section section-alt" id="equipo" aria-labelledby="equipo-titulo">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="equipo-titulo">Equipo</h2>
+      <p>Estudiantes de 4to año de Ingeniería y catedráticos del curso.</p>
+    </div>
+
+    <!-- Se rellena desde main.js (SITE_DATA.team / SITE_DATA.teachers). -->
+    <div class="grid grid-3" id="team-list">
+      <article class="card team-card"><div class="avatar" aria-hidden="true">D</div><h3>Daniel Enrique Quán Cruz</h3><p>Ingeniería en Sistemas</p><p>Carnet 2304002008</p></article>
+      <article class="card team-card"><div class="avatar" aria-hidden="true">D</div><h3>Daniel Alexander Oliva Estrada</h3><p>Ingeniería en Sistemas</p><p>Carnet 2304002037</p></article>
+      <article class="card team-card"><div class="avatar" aria-hidden="true">L</div><h3>Luis Enrique Matóm de Páz</h3><p>Ingeniería en Sistemas</p><p>Carnet 2304002044</p></article>
+      <article class="card team-card"><div class="avatar" aria-hidden="true">M</div><h3>Michael Zain de León Garrido</h3><p>Ingeniería en Sistemas</p><p>Carnet 2304002021</p></article>
+      <article class="card team-card"><div class="avatar" aria-hidden="true">D</div><h3>Daniel Alejandro Paz Sotoj</h3><p>Ingeniería Electrónica</p><p>Carnet 2104004017</p></article>
+      <article class="card team-card"><div class="avatar" aria-hidden="true">J</div><h3>Jerson Enrique Chiyal Chiroy</h3><p>Ingeniería en Sistemas</p><p>Carnet 2304002011</p></article>
+      <article class="card team-card"><div class="avatar" aria-hidden="true">F</div><h3>Fredy Adalberto Roche Sierra</h3><p>Ingeniería Electrónica</p><p>Carnet 2304004026</p></article>
+      <article class="card team-card"><div class="avatar" aria-hidden="true">R</div><h3>Randolfo Antonio Alemán Melgar</h3><p>Ingeniería Electrónica</p><p>Carnet 2304004025</p></article>
+      <article class="card team-card"><div class="avatar" aria-hidden="true">H</div><h3>Heysson Oswaldo Garzo Pérez</h3><p>Ingeniería en Telecomunicaciones</p><p>Carnet 2204003002</p></article>
+    </div>
+
+    <h3 class="team-sub">Catedráticos</h3>
+    <div class="grid grid-3" id="teacher-list">
+      <article class="card team-card"><div class="avatar" aria-hidden="true">I</div><h3>Ing. Israel Vasquez</h3><p>Análisis de Redes 2 · Sistemas Operativos y Servidores 2</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CITA ========== -->
+<section class="quote" aria-label="Frase institucional">
+  <div class="container">
+    <blockquote>
+      <p>Educar es promover la filosofía de la libertad en todos los campos de la vida humana.</p>
+      <footer>— Manuel F. Ayau Cordón</footer>
+    </blockquote>
+  </div>
+</section>
+
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img class="footer-logo" src="assets/img/logo-white.png" alt="Universidad de Occidente, UdeO Montesquieu" width="144" height="56">
+        <p>Eleva tu nivel profesional.</p>
+        <!-- Distintivo en versión pequeña -->
+        <div class="badge-curso badge-curso--sm" role="group" aria-label="Distintivo del curso">
+          <div class="badge-curso__head">
+            <svg class="badge-curso__icon" aria-hidden="true" focusable="false"><use href="#i-server"/></svg>
+            <div class="badge-curso__title">4to Año · Ingeniería 2026</div>
+          </div>
+          <div class="badge-curso__chips">
+            <span class="chip">Análisis de Redes 2</span>
+            <span class="chip">Sistemas Operativos y Servidores 2</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3>Contacto</h3>
+        <address>
+          <span>17 Av. 52-54 zona 12, Interior Condominio Altos de la Colina</span>
+          <span>Tel. <a href="tel:+50222310303">2231-0303</a></span>
+          <span><a href="mailto:infoudeo@montesquieu.edu.gt">infoudeo@montesquieu.edu.gt</a></span>
+        </address>
+      </div>
+
+      <div>
+        <h3>Redes</h3>
+        <ul class="social">
+          <li><a href="https://facebook.com/udeomontesquieu" rel="noopener" aria-label="Facebook de UdeO Montesquieu"><svg aria-hidden="true" focusable="false"><use href="#i-fb"/></svg></a></li>
+          <li><a href="https://instagram.com/udeomontesquieu" rel="noopener" aria-label="Instagram de UdeO Montesquieu"><svg aria-hidden="true" focusable="false"><use href="#i-ig"/></svg></a></li>
+          <li><a href="https://tiktok.com/@udeomontesquieu" rel="noopener" aria-label="TikTok de UdeO Montesquieu"><svg aria-hidden="true" focusable="false"><use href="#i-tt"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer-bottom">© 2026 Universidad de Occidente — Proyecto académico</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
