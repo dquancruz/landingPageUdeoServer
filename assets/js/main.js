@@ -23,6 +23,9 @@ const SITE_DATA = {
     { name: "Sistema web del proyecto", desc: "Aplicación desarrollada por el equipo",    status: "ok" },
   ],
 
+  // --- Clientes del dominio (tarjeta y franja de estadísticas) ---
+  clients: ["Ubuntu", "Windows", "Debian"],
+
   // --- Equipo ---
   team: [
     { name: "Daniel Enrique Quán Cruz",       carnet: "2304002008", role: "Ingeniería en Sistemas" },
@@ -34,6 +37,7 @@ const SITE_DATA = {
     { name: "Fredy Adalberto Roche Sierra",   carnet: "2304004026", role: "Ingeniería Electrónica" },
     { name: "Randolfo Antonio Alemán Melgar", carnet: "2304004025", role: "Ingeniería Electrónica" },
     { name: "Heysson Oswaldo Garzo Pérez",    carnet: "2204003002", role: "Ingeniería en Telecomunicaciones" },
+    { name: "Ronald Denilson Escalante Melgar", carnet: "2304002043", role: "Ingeniería en Sistemas" },
   ],
   teachers: [
     { name: "Ing. Israel Vasquez", role: "Análisis de Redes 2 · Sistemas Operativos y Servidores 2" },
@@ -101,7 +105,27 @@ function renderPeople(containerId, people, useInitial) {
   }));
 }
 
+function renderClients(list) {
+  const ul = document.getElementById("client-list");
+  if (ul) ul.replaceChildren(...list.map((name) => el("li", "", name)));
+}
+
+// Franja de estadísticas: "activos" = servicios con status "ok" (un status desconocido se muestra como Activo).
+function renderStats(data) {
+  const values = {
+    "stat-services": data.services.filter((s) => s.status !== "warn" && s.status !== "down").length,
+    "stat-clients": data.clients.length,
+    "stat-team": data.team.length,
+  };
+  Object.entries(values).forEach(([id, n]) => {
+    const node = document.getElementById(id);
+    if (node) node.textContent = String(n);
+  });
+}
+
 function renderAll(data) {
+  renderClients(data.clients);
+  renderStats(data);
   renderServices(data.services);
   renderServerInfo(data.server);
   renderPeople("team-list", data.team, true);
