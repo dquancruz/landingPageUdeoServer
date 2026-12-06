@@ -9,9 +9,10 @@ const SITE_DATA = {
   // --- Datos del servidor (sección "Datos del servidor") ---
   server: {
     hostname: "UDEOServer",
-    ip: "192.168.0.10",
+    ip: "192.168.1.10",
     os: "Windows Server 2019",
-    uptime: "—", // texto libre, o se rellena desde status.json (ver STATUS_URL)
+    remoto: "VPN Tailscale",
+    puertos: "80 (landing) · 8080 (gestor de tareas)",
   },
 
   // --- Servicios ---
@@ -19,25 +20,26 @@ const SITE_DATA = {
   services: [
     { name: "Active Directory",         desc: "Dominio y autenticación centralizada",     status: "ok" },
     { name: "DNS",                      desc: "Resolución de nombres del dominio",        status: "ok" },
-    { name: "Servidor web (IIS)",       desc: "Publica esta página en UDEOServer",        status: "ok" },
-    { name: "Sistema web del proyecto", desc: "Aplicación desarrollada por el equipo",    status: "ok" },
+    { name: "Servidor web (IIS)",       desc: "Landing page de UdeO · puerto 80",          status: "ok" },
+    { name: "Gestor de red",            desc: "UDEOServer administra la red del laboratorio", status: "ok" },
+    { name: "Gestor de tareas",         desc: "Aplicación desarrollada por el equipo · puerto 8080", status: "ok" },
   ],
 
   // --- Clientes del dominio (tarjeta y franja de estadísticas) ---
-  clients: ["Ubuntu", "Windows", "Debian"],
+  clients: ["Windows 10", "Windows 11", "Ubuntu", "Debian", "macOS"],
 
   // --- Equipo ---
   team: [
-    { name: "Daniel Enrique Quán Cruz",       carnet: "2304002008", role: "Ingeniería en Sistemas" },
-    { name: "Daniel Alexander Oliva Estrada", carnet: "2304002037", role: "Ingeniería en Sistemas" },
-    { name: "Luis Enrique Matóm de Páz",      carnet: "2304002044", role: "Ingeniería en Sistemas" },
-    { name: "Michael Zain de León Garrido",   carnet: "2304002021", role: "Ingeniería en Sistemas" },
-    { name: "Daniel Alejandro Paz Sotoj",     carnet: "2104004017", role: "Ingeniería Electrónica" },
-    { name: "Jerson Enrique Chiyal Chiroy",   carnet: "2304002011", role: "Ingeniería en Sistemas" },
-    { name: "Fredy Adalberto Roche Sierra",   carnet: "2304004026", role: "Ingeniería Electrónica" },
-    { name: "Randolfo Antonio Alemán Melgar", carnet: "2304004025", role: "Ingeniería Electrónica" },
+    { name: "Daniel Enrique Quán Cruz",       carnet: "2304002008", role: "Ingeniería en Sistemas", photo: "assets/img/team/daniel-quan.jpg" },
+    { name: "Daniel Alexander Oliva Estrada", carnet: "2304002037", role: "Ingeniería en Sistemas", photo: "assets/img/team/alexander.jpg" },
+    { name: "Luis Enrique Matóm de Páz",      carnet: "2304002044", role: "Ingeniería en Sistemas", photo: "assets/img/team/matom.jpg" },
+    { name: "Michael Zain de León Garrido",   carnet: "2304002021", role: "Ingeniería en Sistemas", photo: "assets/img/team/michael.jpg" },
+    { name: "Daniel Alejandro Paz Sotoj",     carnet: "2104004017", role: "Ingeniería Electrónica", photo: "assets/img/team/daniel-paz.jpg" },
+    { name: "Jerson Enrique Chiyal Chiroy",   carnet: "2304002011", role: "Ingeniería en Sistemas", photo: "assets/img/team/jerson.jpg" },
+    { name: "Fredy Adalberto Roche Sierra",   carnet: "2304004026", role: "Ingeniería Electrónica", photo: "assets/img/team/fredy.jpg" },
+    { name: "Randolfo Antonio Alemán Melgar", carnet: "2304004025", role: "Ingeniería Electrónica", photo: "assets/img/team/randolfo.jpg" },
     { name: "Heysson Oswaldo Garzo Pérez",    carnet: "2204003002", role: "Ingeniería en Telecomunicaciones" },
-    { name: "Ronald Denilson Escalante Melgar", carnet: "2304002043", role: "Ingeniería en Sistemas" },
+    { name: "Ronald Denilson Escalante Melgar", carnet: "2304002043", role: "Ingeniería en Sistemas", photo: "assets/img/team/ronald.jpg" },
   ],
   teachers: [
     { name: "Ing. Israel Vasquez", role: "Análisis de Redes 2 · Sistemas Operativos y Servidores 2" },
@@ -83,7 +85,8 @@ function renderServerInfo(info) {
     ["Hostname", info.hostname],
     ["Dirección IP", info.ip],
     ["Sistema operativo", info.os],
-    ["Uptime", info.uptime],
+    ["Acceso remoto", info.remoto],
+    ["Puertos", info.puertos],
   ];
   dl.replaceChildren(...rows.map(([label, value]) => {
     const item = el("div", "info-item");
@@ -97,7 +100,15 @@ function renderPeople(containerId, people, useInitial) {
   if (!box) return;
   box.replaceChildren(...people.map((p, i) => {
     const card = el("article", "card team-card");
-    const avatar = el("div", "avatar", useInitial ? (p.name.trim()[0] || "?").toUpperCase() : String(i + 1));
+    const avatar = el("div", "avatar");
+    if (p.photo) {
+      // foto del integrante (alt vacío: el nombre ya aparece justo debajo)
+      const img = el("img");
+      img.src = p.photo; img.alt = ""; img.width = 240; img.height = 240; img.loading = "lazy";
+      avatar.append(img);
+    } else {
+      avatar.textContent = useInitial ? (p.name.trim()[0] || "?").toUpperCase() : String(i + 1);
+    }
     avatar.setAttribute("aria-hidden", "true");
     card.append(avatar, el("h3", "", p.name), el("p", "", p.role));
     if (p.carnet) card.append(el("p", "", "Carnet " + p.carnet));

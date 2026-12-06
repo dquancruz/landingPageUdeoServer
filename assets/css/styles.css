@@ -262,7 +262,11 @@ p { margin: 0 0 1em; }
 
 /* ---------- Servicios ---------- */
 .service-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-@media (min-width: 720px) { .service-list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 720px) {
+  .service-list { grid-template-columns: repeat(2, 1fr); }
+  /* si el total es impar, la última tarjeta ocupa todo el ancho */
+  .service-list .service:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 .service {
   display: flex; align-items: center; gap: 1rem;
   background: var(--surface); border: 1px solid var(--border);
@@ -283,7 +287,12 @@ p { margin: 0 0 1em; }
 /* ---------- Datos del servidor ---------- */
 .info-grid { display: grid; gap: 1rem; }
 @media (min-width: 560px) { .info-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 960px) { .info-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 960px) {
+  /* 5 tarjetas: 3 arriba y 2 abajo, ambas filas a todo el ancho */
+  .info-grid { grid-template-columns: repeat(6, 1fr); }
+  .info-grid .info-item { grid-column: span 2; }
+  .info-grid .info-item:nth-child(n+4) { grid-column: span 3; }
+}
 .info-item {
   background: var(--udeo-dark); color: #fff; border-radius: var(--radius);
   padding: 1.25rem; border-left: 5px solid var(--udeo-accent);
@@ -294,12 +303,13 @@ dl.info-grid { margin: 0; }
 
 /* ---------- Equipo ---------- */
 .team-card { text-align: center; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
 .avatar {
   width: 72px; height: 72px; margin: 0 auto 1rem; border-radius: 50%;
   display: grid; place-items: center;
   background: linear-gradient(135deg, var(--udeo-primary), var(--udeo-secondary));
  
-  color: #fff; font-weight: 800; font-size: 1.4rem; border: 3px solid var(--udeo-accent);
+  color: #fff; font-weight: 800; font-size: 1.4rem; border: 3px solid var(--udeo-accent); overflow: hidden;
 }
 .team-card h3 { margin-bottom: .1rem; font-size: 1.05rem; }
 .team-card p { margin: 0; color: var(--text-muted); font-size: .9rem; }
