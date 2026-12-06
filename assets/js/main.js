@@ -38,7 +38,7 @@ const SITE_DATA = {
     { name: "Jerson Enrique Chiyal Chiroy",   carnet: "2304002011", role: "Ingeniería en Sistemas", photo: "assets/img/team/jerson.jpg" },
     { name: "Fredy Adalberto Roche Sierra",   carnet: "2304004026", role: "Ingeniería Electrónica", photo: "assets/img/team/fredy.jpg" },
     { name: "Randolfo Antonio Alemán Melgar", carnet: "2304004025", role: "Ingeniería Electrónica", photo: "assets/img/team/randolfo.jpg" },
-    { name: "Heysson Oswaldo Garzo Pérez",    carnet: "2204003002", role: "Ingeniería en Telecomunicaciones" },
+    { name: "Heysson Oswaldo Garzo Pérez",    carnet: "2204003002", role: "Ingeniería en Telecomunicaciones", photo: "assets/img/team/heysson.jpg" },
     { name: "Ronald Denilson Escalante Melgar", carnet: "2304002043", role: "Ingeniería en Sistemas", photo: "assets/img/team/ronald.jpg" },
   ],
   teachers: [
