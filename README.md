@@ -15,6 +15,10 @@ Se publica con **IIS** en **UDEOServer** (Windows Server 2019).
 
 > **Despliegue no probado** en un IIS real: solo se había validado que el XML de `web.config` esté bien formado.
 
+**Diseño:** basado en [udeo.edu.gt](https://udeo.edu.gt/) (colores, tipografía Jost, logo, fotografías y textos
+institucionales), usados porque la Universidad pidió la página para alojarla en su servidor.
+Las imágenes son copias locales en `assets/img/`.
+
 ---
 
 ## 1. Editar los datos (`SITE_DATA`)
@@ -24,6 +28,7 @@ Todo lo editable está en un solo objeto al inicio de `assets/js/main.js`:
 ```js
 const SITE_DATA = {
   server:   { hostname: "UDEOServer", ip: "192.168.0.10", os: "Windows Server 2019", uptime: "—" },
+  clients:  [ "Ubuntu", "Windows", "Debian" ],
   services: [ { name: "DNS", desc: "Resolución de nombres del dominio", status: "ok" }, ... ],
   team:     [ { name: "Nombre completo", carnet: "0000000000", role: "Carrera" }, ... ],
   teachers: [ { name: "Ing. Israel Vasquez", role: "Análisis de Redes 2 · Sistemas Operativos y Servidores 2" } ],
@@ -48,10 +53,10 @@ const SITE_DATA = {
    carpeta anterior, enlace HTTP en el puerto 80. Si el *Default Web Site* ya ocupa el 80, detenerlo o usar otro puerto.
 5. **Firewall.** Si se usa un puerto distinto del 80, abrirlo en el Firewall de Windows.
 6. **Verificar:** abrir `http://<IP-del-servidor>/` desde un cliente y comprobar que la fuente carga
-   (pestaña Network: `inter-latin-wght-normal.woff2` con tipo `font/woff2`).
+   (pestaña Network: `jost-latin-wght-normal.woff2` con tipo `font/woff2`).
 
 Sobre `web.config`:
-- Antes de cada `<mimeMap>` hay un `<remove>` de la misma extensión (`.woff2`, `.svg`, `.json`). Sin él, IIS responde
+- Antes de cada `<mimeMap>` hay un `<remove>` de la misma extensión (`.woff2`, `.webp`, `.svg`, `.json`). Sin él, IIS responde
   **error 500.19** si el tipo ya estaba definido a nivel de servidor.
 - `.woff2` se sirve como `font/woff2`. Se añade `index.html` como documento predeterminado, caché de 7 días para
   los estáticos (excepto `index.html` y `status.json`), compresión estática y cabeceras de seguridad.

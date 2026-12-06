@@ -88,7 +88,7 @@ landing-udeo/
    - UDEOServer · Windows Server 2019 · Active Directory / DNS
    - Ubuntu Server · Docker · aloja el sistema del proyecto y esta página
    - Clientes del dominio · Ubuntu · Windows · Debian
-   - Incluir un **diagrama de topología** en SVG (servidores → switch → clientes), simple y limpio.
+   - Incluir un **diagrama de topología** en SVG (router → servidor → switch → clientes), simple y limpio.
 4. **Servicios** — lista de lo que corre (AD, DNS, contenedores Docker, sistema web). Cada uno con un indicador de estado.
    - Versión 1: estados estáticos definidos en `main.js` (un array fácil de editar).
    - Versión 2 (opcional): `main.js` hace `fetch` a `/status.json`, que un script/cron en el servidor actualiza.
