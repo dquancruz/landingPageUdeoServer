@@ -27,8 +27,8 @@ Todo lo editable está en un solo objeto al inicio de `assets/js/main.js`:
 
 ```js
 const SITE_DATA = {
-  server:   { hostname: "UDEOServer", ip: "192.168.0.10", os: "Windows Server 2019", uptime: "—" },
-  clients:  [ "Ubuntu", "Windows", "Debian" ],
+  server:   { hostname: "UDEOServer", ip: "192.168.1.10", os: "Windows Server 2019" },
+  clients:  [ "Windows 10", "Windows 11", "Ubuntu", "Debian", "macOS" ],
   services: [ { name: "DNS", desc: "Resolución de nombres del dominio", status: "ok" }, ... ],
   team:     [ { name: "Nombre completo", carnet: "0000000000", role: "Carrera" }, ... ],
   teachers: [ { name: "Ing. Israel Vasquez", role: "Análisis de Redes 2 · Sistemas Operativos y Servidores 2" } ],
@@ -37,7 +37,7 @@ const SITE_DATA = {
 
 - `status` de cada servicio: `"ok"` (Activo), `"warn"` (Degradado) o `"down"` (Caído).
 - Se pueden agregar o quitar integrantes y servicios; las tarjetas se generan solas.
-- Los datos reales del servidor (IP, uptime) hay que escribirlos a mano; la IP actual es de ejemplo.
+- Los datos reales del servidor (IP) hay que escribirlos a mano; la IP actual es de ejemplo.
 - `index.html` tiene una copia de respaldo de estos datos (para cuando no hay JavaScript); conviene actualizarla también.
 - Después de editar, copiar los archivos cambiados a la carpeta del sitio (sección 2).
 
@@ -71,7 +71,7 @@ Permite cambiar el estado de los servicios y los datos del servidor **sin tocar 
 2. Crear `status.json` junto a `index.html`. Solo se sobrescriben los campos que incluya:
    ```json
    {
-     "server":   { "uptime": "12 días 4 h" },
+     "server":   { "ip": "192.168.1.10" },
      "services": [ { "name": "DNS", "status": "down" }, { "name": "Servidor web (IIS)", "status": "warn" } ]
    }
    ```
@@ -88,7 +88,7 @@ Sustituir `udeo.local` por el nombre real de la zona y la IP por la de UDEOServe
 
 En **UDEOServer** (PowerShell como administrador):
 ```powershell
-Add-DnsServerResourceRecordA -ZoneName "udeo.local" -Name "servidor" -IPv4Address "192.168.0.10"
+Add-DnsServerResourceRecordA -ZoneName "udeo.local" -Name "servidor" -IPv4Address "192.168.1.10"
 ```
 O con la consola gráfica: *Administrador DNS* → zona de búsqueda directa → clic derecho → *Host nuevo (A)*.
 

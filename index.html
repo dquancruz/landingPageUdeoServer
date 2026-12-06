@@ -160,7 +160,7 @@
           <h3>Clientes del dominio</h3>
           <p class="news-text">Equipos unidos al dominio</p>
           <!-- Se rellena desde main.js (SITE_DATA.clients). -->
-          <ul class="tags" id="client-list"><li>Ubuntu</li><li>Windows</li><li>Debian</li></ul>
+          <ul class="tags" id="client-list"><li>Windows 10</li><li>Windows 11</li><li>Ubuntu</li><li>Debian</li><li>macOS</li></ul>
           <a class="news-more" href="#topologia">Ver más<span class="sr-only"> sobre los clientes del dominio</span> →</a>
         </div>
       </article>
@@ -183,12 +183,12 @@
       <div class="topology-scroll" tabindex="0" role="region" aria-label="Diagrama de topología (desplazable)">
       <svg viewBox="0 0 800 400" role="img" aria-labelledby="topo-t topo-d">
         <title id="topo-t">Diagrama de topología</title>
-        <desc id="topo-d">El router se conecta al servidor UDEOServer, el servidor se conecta a un switch y el switch distribuye el tráfico a tres clientes locales: Ubuntu, Windows y Debian.</desc>
+        <desc id="topo-d">El router se conecta al servidor UDEOServer, el servidor se conecta a un switch y el switch distribuye el tráfico a cinco clientes locales: Windows 10, Windows 11, Ubuntu, Debian y macOS.</desc>
 
         <!-- enlaces: router → servidor → switch → clientes -->
         <path class="topo-line" d="M400 75V120"/>
         <path class="topo-line" d="M400 180V225"/>
-        <path class="topo-line" d="M400 280V305M400 305H140V335M400 305V335M400 305H660V335"/>
+        <path class="topo-line" d="M400 280V305M400 305H80V335M400 305H240V335M400 305V335M400 305H560V335M400 305H720V335"/>
 
         <!-- router -->
         <rect class="topo-box" x="330" y="20" width="140" height="55" rx="10"/>
@@ -206,17 +206,25 @@
         <text class="topo-sub topo-sub--light" x="400" y="268">Red del laboratorio</text>
 
         <!-- clientes -->
-        <rect class="topo-box" x="60" y="335" width="160" height="55" rx="10"/>
-        <text class="topo-text" x="140" y="360">Cliente Ubuntu</text>
-        <text class="topo-sub" x="140" y="377">Unido al dominio</text>
+        <rect class="topo-box" x="10" y="335" width="140" height="55" rx="10"/>
+        <text class="topo-text" x="80" y="360">Windows 10</text>
+        <text class="topo-sub" x="80" y="377">Unido al dominio</text>
 
-        <rect class="topo-box" x="320" y="335" width="160" height="55" rx="10"/>
-        <text class="topo-text" x="400" y="360">Cliente Windows</text>
+        <rect class="topo-box" x="170" y="335" width="140" height="55" rx="10"/>
+        <text class="topo-text" x="240" y="360">Windows 11</text>
+        <text class="topo-sub" x="240" y="377">Unido al dominio</text>
+
+        <rect class="topo-box" x="330" y="335" width="140" height="55" rx="10"/>
+        <text class="topo-text" x="400" y="360">Ubuntu</text>
         <text class="topo-sub" x="400" y="377">Unido al dominio</text>
 
-        <rect class="topo-box" x="580" y="335" width="160" height="55" rx="10"/>
-        <text class="topo-text" x="660" y="360">Cliente Debian</text>
-        <text class="topo-sub" x="660" y="377">Unido al dominio</text>
+        <rect class="topo-box" x="490" y="335" width="140" height="55" rx="10"/>
+        <text class="topo-text" x="560" y="360">Debian</text>
+        <text class="topo-sub" x="560" y="377">Unido al dominio</text>
+
+        <rect class="topo-box" x="650" y="335" width="140" height="55" rx="10"/>
+        <text class="topo-text" x="720" y="360">macOS</text>
+        <text class="topo-sub" x="720" y="377">Unido al dominio</text>
       </svg>
       </div>
       <p class="topology-hint">Desliza el diagrama horizontalmente →</p>
@@ -236,8 +244,9 @@
     <ul class="service-list" id="service-list">
       <li class="service"><div class="service-body"><div class="service-name">Active Directory</div><div class="service-desc">Dominio y autenticación centralizada</div></div><span class="status">Activo</span></li>
       <li class="service"><div class="service-body"><div class="service-name">DNS</div><div class="service-desc">Resolución de nombres del dominio</div></div><span class="status">Activo</span></li>
-      <li class="service"><div class="service-body"><div class="service-name">Servidor web (IIS)</div><div class="service-desc">Publica esta página en UDEOServer</div></div><span class="status">Activo</span></li>
-      <li class="service"><div class="service-body"><div class="service-name">Sistema web del proyecto</div><div class="service-desc">Aplicación desarrollada por el equipo</div></div><span class="status">Activo</span></li>
+      <li class="service"><div class="service-body"><div class="service-name">Servidor web (IIS)</div><div class="service-desc">Landing page de UdeO · puerto 80</div></div><span class="status">Activo</span></li>
+      <li class="service"><div class="service-body"><div class="service-name">Gestor de red</div><div class="service-desc">UDEOServer administra la red del laboratorio</div></div><span class="status">Activo</span></li>
+      <li class="service"><div class="service-body"><div class="service-name">Gestor de tareas</div><div class="service-desc">Aplicación desarrollada por el equipo · puerto 8080</div></div><span class="status">Activo</span></li>
     </ul>
   </div>
 </section>
@@ -253,9 +262,10 @@
     <!-- Se rellena desde main.js (SITE_DATA.server). -->
     <dl class="info-grid" id="server-info">
       <div class="info-item"><dt>Hostname</dt><dd>UDEOServer</dd></div>
-      <div class="info-item"><dt>Dirección IP</dt><dd>192.168.0.10</dd></div>
+      <div class="info-item"><dt>Dirección IP</dt><dd>192.168.1.10</dd></div>
       <div class="info-item"><dt>Sistema operativo</dt><dd>Windows Server 2019</dd></div>
-      <div class="info-item"><dt>Uptime</dt><dd>—</dd></div>
+      <div class="info-item"><dt>Acceso remoto</dt><dd>VPN Tailscale</dd></div>
+      <div class="info-item"><dt>Puertos</dt><dd>80 (landing) · 8080 (gestor de tareas)</dd></div>
     </dl>
   </div>
 </section>
@@ -263,8 +273,8 @@
 <!-- ========== ESTADÍSTICAS (calculadas desde SITE_DATA en main.js) ========== -->
 <section class="stats" aria-label="La infraestructura en números">
   <dl class="container">
-    <div><dt>Servicios activos</dt><dd id="stat-services">4</dd></div>
-    <div><dt>Clientes del dominio</dt><dd id="stat-clients">3</dd></div>
+    <div><dt>Servicios activos</dt><dd id="stat-services">5</dd></div>
+    <div><dt>Clientes del dominio</dt><dd id="stat-clients">5</dd></div>
     <div><dt>Integrantes del equipo</dt><dd id="stat-team">10</dd></div>
   </dl>
 </section>
@@ -311,7 +321,7 @@
         <footer>— Manuel F. Ayau Cordón</footer>
       </blockquote>
     </div>
-    <img src="assets/img/graduacion.webp" alt="Graduandos de la Universidad de Occidente con toga durante la ceremonia de graduación" width="900" height="600" loading="lazy">
+    <img src="assets/img/equipo.jpg" alt="Equipo del proyecto junto al rack del servidor UDEOServer" width="1600" height="1200" loading="lazy">
   </div>
 </section>
 
