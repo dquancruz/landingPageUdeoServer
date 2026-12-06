@@ -170,7 +170,7 @@
         <div class="news-body">
           <p class="news-tag">Red</p>
           <h3>Topología de red</h3>
-          <p class="news-text">Un switch central conecta el router, el servidor y los clientes locales.</p>
+          <p class="news-text">El router conecta con el servidor, y el servidor con un switch que distribuye la red a los clientes locales.</p>
           
           <a class="news-more" href="#topologia">Ver más<span class="sr-only"> sobre la topología de red</span> →</a>
         </div>
@@ -181,42 +181,42 @@
     <figure class="topology" id="topologia">
       <h3>Topología de red</h3>
       <div class="topology-scroll" tabindex="0" role="region" aria-label="Diagrama de topología (desplazable)">
-      <svg viewBox="0 0 800 330" role="img" aria-labelledby="topo-t topo-d">
+      <svg viewBox="0 0 800 400" role="img" aria-labelledby="topo-t topo-d">
         <title id="topo-t">Diagrama de topología</title>
-        <desc id="topo-d">Un switch central distribuye el tráfico entre el router, el servidor UDEOServer y tres clientes locales: Ubuntu, Windows y Debian.</desc>
+        <desc id="topo-d">El router se conecta al servidor UDEOServer, el servidor se conecta a un switch y el switch distribuye el tráfico a tres clientes locales: Ubuntu, Windows y Debian.</desc>
 
-        <!-- enlaces (todos pasan por el switch) -->
+        <!-- enlaces: router → servidor → switch → clientes -->
         <path class="topo-line" d="M400 75V120"/>
-        <path class="topo-line" d="M280 147.5H330"/>
-        <path class="topo-line" d="M400 175V215M400 215H140V245M400 215H400V245M400 215H660V245"/>
+        <path class="topo-line" d="M400 180V225"/>
+        <path class="topo-line" d="M400 280V305M400 305H140V335M400 305V335M400 305H660V335"/>
 
         <!-- router -->
         <rect class="topo-box" x="330" y="20" width="140" height="55" rx="10"/>
         <text class="topo-text" x="400" y="45">Router</text>
         <text class="topo-sub" x="400" y="63">Puerta de enlace</text>
 
-        <!-- switch -->
-        <rect class="topo-box topo-box--switch" x="330" y="120" width="140" height="55" rx="10"/>
-        <text class="topo-text topo-text--light" x="400" y="145">Switch</text>
-        <text class="topo-sub topo-sub--light" x="400" y="163">Red del laboratorio</text>
-
         <!-- servidor -->
-        <rect class="topo-box topo-box--server" x="20" y="117.5" width="260" height="60" rx="10"/>
-        <text class="topo-text topo-text--light" x="150" y="144.5">UDEOServer</text>
-        <text class="topo-sub topo-sub--light" x="150" y="162.5">Windows Server 2019 · AD · DNS · IIS</text>
+        <rect class="topo-box topo-box--server" x="270" y="120" width="260" height="60" rx="10"/>
+        <text class="topo-text topo-text--light" x="400" y="147">UDEOServer</text>
+        <text class="topo-sub topo-sub--light" x="400" y="165">Windows Server 2019 · AD · DNS · IIS</text>
+
+        <!-- switch -->
+        <rect class="topo-box topo-box--switch" x="330" y="225" width="140" height="55" rx="10"/>
+        <text class="topo-text topo-text--light" x="400" y="250">Switch</text>
+        <text class="topo-sub topo-sub--light" x="400" y="268">Red del laboratorio</text>
 
         <!-- clientes -->
-        <rect class="topo-box" x="60" y="245" width="160" height="55" rx="10"/>
-        <text class="topo-text" x="140" y="270">Cliente Ubuntu</text>
-        <text class="topo-sub" x="140" y="287">Unido al dominio</text>
+        <rect class="topo-box" x="60" y="335" width="160" height="55" rx="10"/>
+        <text class="topo-text" x="140" y="360">Cliente Ubuntu</text>
+        <text class="topo-sub" x="140" y="377">Unido al dominio</text>
 
-        <rect class="topo-box" x="320" y="245" width="160" height="55" rx="10"/>
-        <text class="topo-text" x="400" y="270">Cliente Windows</text>
-        <text class="topo-sub" x="400" y="287">Unido al dominio</text>
+        <rect class="topo-box" x="320" y="335" width="160" height="55" rx="10"/>
+        <text class="topo-text" x="400" y="360">Cliente Windows</text>
+        <text class="topo-sub" x="400" y="377">Unido al dominio</text>
 
-        <rect class="topo-box" x="580" y="245" width="160" height="55" rx="10"/>
-        <text class="topo-text" x="660" y="270">Cliente Debian</text>
-        <text class="topo-sub" x="660" y="287">Unido al dominio</text>
+        <rect class="topo-box" x="580" y="335" width="160" height="55" rx="10"/>
+        <text class="topo-text" x="660" y="360">Cliente Debian</text>
+        <text class="topo-sub" x="660" y="377">Unido al dominio</text>
       </svg>
       </div>
       <p class="topology-hint">Desliza el diagrama horizontalmente →</p>
